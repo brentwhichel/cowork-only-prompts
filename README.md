@@ -1,4 +1,4 @@
-# Only in Copilot Cowork: 31 prompts Copilot Chat can't finish
+# Only in Cowork: 31 prompts to help demonstrate the value of Cowork
 
 An interactive page of 31 ready-to-copy prompts that show what Microsoft 365 Copilot Cowork can do that Copilot Chat can't.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Only in Copilot Cowork: 31 prompts Chat can't finish</title>
+<title>Only in Cowork: 31 prompts to help demonstrate the value of Cowork</title>
 <meta name="description" content="31 ready-to-copy prompts that show what Microsoft 365 Copilot Cowork can do that Copilot Chat can't, with an explanation for each.">
 <style>
 :root{
@@ -90,7 +90,7 @@ footer ul{margin:6px 0 0;padding-inline-start:18px}
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Microsoft 365 Copilot Cowork</span>
-    <h1>Only in Cowork: 31 prompts Copilot Chat can't finish</h1>
+    <h1>Only in Cowork: 31 prompts to help demonstrate the value of Cowork</h1>
     <p class="lede">Copy any prompt below and paste it into Cowork. Each one relies on something only Cowork can do: take action, react to events, work through every item, use a browser, connect to business systems or remember earlier runs. Try the same prompt in Chat to see the difference.</p>
     <div class="kpis">
       <div class="kpi"><b>31</b><span>ready-to-copy prompts</span></div>
@@ -196,7 +196,7 @@ footer ul{margin:6px 0 0;padding-inline-start:18px}
     var c = el('article','card');
     var top = el('div','card-top');
     top.appendChild(el('div','num', String(p.n)));
-    top.appendChild(el('span','cat', catName[p.cat].name));
+    if(p.cat !== 'top') top.appendChild(el('span','cat', catName[p.cat].name));
     if(p.cat === 'top') top.appendChild(el('span','star','★ Start here'));
     c.appendChild(top);
     c.appendChild(promptNode(p.text));
