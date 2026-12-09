@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Only in Copilot Cowork: 31 prompts Chat can't finish</title>
+<meta name="description" content="31 ready-to-copy prompts that show what Microsoft 365 Copilot Cowork can do that Copilot Chat can't, with an explanation for each.">
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --surface-2:#eef2f9; --text:#1b1f2a; --muted:#5a6275;
+  --border:#dde3ee; --accent:#4f46e5; --accent-2:#0ea5e9; --accent-soft:#eceafe;
+  --good:#0f7b4f; --good-soft:#e3f5ec; --warn:#8a5a00; --warn-soft:#fff4d6;
+  --chat:#a1352c; --chat-soft:#fdecea; --ph-bg:#fff1c2; --ph-text:#6b4a00;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --hero-1:#312e81; --hero-2:#0369a1; --on-hero:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1220; --surface:#171b2e; --surface-2:#1f2440; --text:#e8eaf3; --muted:#a3a9c0;
+    --border:#2c3354; --accent:#8b85ff; --accent-2:#38bdf8; --accent-soft:#25264a;
+    --good:#5fd3a0; --good-soft:#163428; --warn:#ffcf66; --warn-soft:#3a2f12;
+    --chat:#ff9d93; --chat-soft:#3b1d1d; --ph-bg:#4a3a0c; --ph-text:#ffe08a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+    --hero-1:#1e1b4b; --hero-2:#0c4a6e; --on-hero:#ffffff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-inline-size:1240px;margin-inline:auto;padding-inline:20px}
+header.hero{background:linear-gradient(120deg,var(--hero-1),var(--hero-2));color:var(--on-hero);padding-block:40px 34px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin-block:14px 10px}
+.lede{font-size:18px;max-inline-size:780px;opacity:.95;margin:0}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:24px}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 16px;min-inline-size:150px}
+.kpi b{display:block;font-size:24px}
+.kpi span{font-size:13px;opacity:.9}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-block:24px 8px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;margin:0 0 6px}
+.panel p{margin:0;color:var(--muted);font-size:14px}
+.panel.fair{border-inline-start:4px solid var(--warn)}
+.toolbar{position:sticky;inset-block-start:0;z-index:5;background:var(--bg);padding-block:14px 10px;border-block-end:1px solid var(--border)}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block-end:10px}
+.search{flex:1 1 280px;font:inherit;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
+.count{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:999px}
+.chip .n{font-weight:500;color:var(--muted);margin-inline-start:4px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"] .n{color:rgba(255,255,255,.85)}
+.catblurb{color:var(--muted);font-size:14px;margin-block:10px 0;min-block-size:1.5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;margin-block:18px 30px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{inline-size:34px;block-size:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--accent-soft);color:var(--accent);flex:none}
+.cat{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.star{font-size:12px;font-weight:700;background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:999px}
+.prompt{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:15px;margin:0}
+.ph{background:var(--ph-bg);color:var(--ph-text);border-radius:4px;padding-inline:3px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.why,.chat{border-radius:10px;padding:10px 12px;font-size:14px}
+.why{background:var(--good-soft)}
+.chat{background:var(--chat-soft)}
+.why b{color:var(--good)} .chat b{color:var(--chat)}
+.why b,.chat b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-block-end:2px}
+.setup{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:6px 10px}
+.actions{display:flex;justify-content:flex-end;margin-block-start:auto}
+.copy{font:inherit;font-weight:600;font-size:14px;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;gap:8px}
+.copy:hover{filter:brightness(1.08)}
+.copy.done{background:var(--good)}
+.copy svg{inline-size:16px;block-size:16px}
+.empty{color:var(--muted);text-align:center;padding:40px;grid-column:1/-1}
+section.howto{margin-block:10px 30px}
+section.howto h2{font-size:22px;margin-block:0 12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.steps .panel b{display:block;margin-block-end:4px}
+footer{border-block-start:1px solid var(--border);padding-block:22px 40px;color:var(--muted);font-size:13px}
+footer ul{margin:6px 0 0;padding-inline-start:18px}
+.toast{position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:all .2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.toolbar{position:static}}
+@media print{.toolbar,.copy,.toast{display:none}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Microsoft 365 Copilot Cowork</span>
+    <h1>Only in Cowork: 31 prompts Copilot Chat can't finish</h1>
+    <p class="lede">Copy any prompt below and paste it into Cowork. Each one relies on something only Cowork can do: take action, react to events, work through every item, use a browser, connect to business systems or remember earlier runs. Try the same prompt in Chat to see the difference.</p>
+    <div class="kpis">
+      <div class="kpi"><b>31</b><span>ready-to-copy prompts</span></div>
+      <div class="kpi"><b>9</b><span>categories</span></div>
+      <div class="kpi"><b>5</b><span>top demos to start with</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="compare">
+    <div class="panel"><h2>Copilot Chat answers</h2><p>You ask, it replies with an answer, a summary, a draft or a single file. Then you take the next step.</p></div>
+    <div class="panel"><h2>Cowork does the work</h2><p>You describe the outcome. Cowork plans the steps, acts across Microsoft 365 and asks for your approval before it sends, posts or books anything.</p></div>
+    <div class="panel fair"><h2>A fair comparison</h2><p>Chat can schedule prompts and can create a single Word, Excel or PowerPoint file. Every prompt here goes beyond that, so it won't succeed in Chat alone.</p></div>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="searchrow">
+      <input class="search" id="q" type="search" placeholder="Search prompts, for example 'calendar' or 'Teams'" aria-label="Search prompts">
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <p class="catblurb" id="blurb"></p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="howto">
+    <h2>How to run the demo</h2>
+    <div class="steps">
+      <div class="panel"><b>1. Fill in the placeholders</b><p>Replace anything in <span class="ph">{braces}</span> with your own customer, folder, channel or people before you run it.</p></div>
+      <div class="panel"><b>2. Run it in both</b><p>Paste the same prompt into Chat and into Cowork. Chat usually returns text or steps for you to do. Cowork returns a file, a sent item, a booked meeting or a scheduled job.</p></div>
+      <div class="panel"><b>3. Check the setup notes</b><p>Prompts marked with a setup note need a feature, plugin or connection your admin has turned on. Test those before showing them live.</p></div>
+      <div class="panel"><b>4. Plan for time and cost</b><p>Cowork can run for minutes to hours and uses Copilot Credits. Start longer tasks before the meeting or while you talk through other demos.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Availability depends on your organization's Copilot licenses and admin settings, and Copilot Chat keeps gaining features, so test each prompt in your own environment. Last updated December 8, 2026.</div>
+    <div style="margin-block-start:10px">Sources:</div>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/cowork/" rel="noopener" target="_blank">Copilot Cowork overview (Microsoft Learn)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts" rel="noopener" target="_blank">Manage scheduled prompts for Microsoft Copilot (Microsoft Learn)</a></li>
+      <li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--july-2026/4538332" rel="noopener" target="_blank">What's New in Microsoft 365 Copilot, July 2026 (Microsoft Tech Community)</a></li>
+      <li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/how-reference-and-document-lengths-affect-copilot-responses" rel="noopener" target="_blank">How reference and document lengths affect Copilot responses (Microsoft Support)</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">Copied. Paste it into Cowork.</div>
+
+<script type="application/json" id="data">{"cats": [{"id": "top", "name": "Top 5 knockout demos", "blurb": "Each one needs two or more things only Cowork does."}, {"id": "act", "name": "Acts on your behalf", "blurb": "Sends, books, moves, creates. Not just drafts."}, {"id": "event", "name": "Runs when something happens", "blurb": "Triggered by an email, file, invite or Teams message."}, {"id": "scale", "name": "Works at scale", "blurb": "Goes through every item, not just top results."}, {"id": "files", "name": "Multi-file and existing-file edits", "blurb": "Linked files from one ask, or edits files in place."}, {"id": "browser", "name": "Uses a web browser", "blurb": "Clicks through live sites, portals and forms."}, {"id": "systems", "name": "Connects to business systems", "blurb": "Dataverse, GitHub, Copilot Studio, ServiceNow, data plugins."}, {"id": "memory", "name": "Remembers earlier runs", "blurb": "Saves results between runs to compare."}, {"id": "large", "name": "Large files", "blurb": "Reads very long files end to end."}], "prompts": [{"n": 1, "cat": "top", "text": "Every weekday at 7 AM, read my unread email and Teams mentions from the last 24 hours, rank what needs me today, create reply drafts in Outlook for anything I owe, and post the brief to me in Teams.", "tags": ["Schedule", "Creates drafts", "Posts to Teams"], "why": "One scheduled run does three things: ranks the day, creates real reply drafts in your Outlook mailbox, and posts the brief to you in Teams.", "chat": "A scheduled Chat prompt can send you a summary, but it can't create drafts in your mailbox or post in Teams.", "setup": null}, {"n": 2, "cat": "top", "text": "Whenever I get an email from anyone at {customer domain}, find the answers to their questions in my mail and files and create a reply draft for my review.", "tags": ["Email trigger", "Research", "Creates drafts"], "why": "Starts on its own when a matching email arrives, researches the answers across your mail and files, and leaves a ready-to-review draft in Outlook.", "chat": "Chat only responds when you ask. It has no 'when an email arrives' trigger and can't create the draft.", "setup": null}, {"n": 3, "cat": "top", "text": "Prep me for the {Customer} QBR: a Word briefing, an Excel usage model and a 10-slide deck that all match. Save them to OneDrive, book 30 minutes of prep time on my calendar, and draft the status email to the account team.", "tags": ["3 linked files", "Calendar booking", "Creates drafts"], "why": "Builds three consistent files from one request, saves them, books prep time on your calendar and creates the status email draft.", "chat": "Chat can build one file per request with the Word, Excel or PowerPoint agent. You'd keep them consistent, book the time and write the email yourself.", "setup": null}, {"n": 4, "cat": "top", "text": "Read all 120 PDFs in 'Interconnection Agreements' and build a spreadsheet of counterparty, term, termination clause and renewal date. Flag 2027 expirations and email that list to {contract owner}.", "tags": ["Every file", "Spreadsheet", "Sends email"], "why": "Opens and reads every PDF in the folder (using code when needed), builds the spreadsheet, then emails the expiring contracts.", "chat": "Chat works from a handful of top search results, so most of the 120 files are never read, and it can't send the email.", "setup": null}, {"n": 5, "cat": "top", "text": "Build a Power App that tracks Copilot adoption by account, backed by a SharePoint list, and share it with my team.", "tags": ["Builds an app", "SharePoint list", "Shares"], "why": "Builds a working app with a SharePoint list behind it, then publishes it and shares it with your team.", "chat": "Chat can describe how to build the app. It can't build, publish or share one.", "setup": "App building must be enabled in your tenant."}, {"n": 6, "cat": "act", "text": "Find a 60-minute slot next week when {5 people} are free, book a Teams meeting with a room, and attach an agenda written from our last 3 email threads.", "tags": ["Free/busy", "Books meeting + room", "Attaches agenda"], "why": "Checks everyone's availability, books the Teams meeting and a room, and attaches an agenda it writes from your email.", "chat": "Chat can suggest times and draft an agenda. You'd book the meeting and room yourself.", "setup": null}, {"n": 7, "cat": "act", "text": "Move every newsletter from the last 30 days to 'Read Later' and create a rule for future ones.", "tags": ["Moves mail", "Creates a rule"], "why": "Moves a month of messages in bulk and creates an Outlook rule so future newsletters file themselves.", "chat": "Chat can list the newsletters. It can't move mail or create rules.", "setup": null}, {"n": 8, "cat": "act", "text": "I'm out Dec 21 to Jan 2. Set my out-of-office, move my 1:1s that week to the next week, and email my team a coverage plan.", "tags": ["Out-of-office", "Reschedules", "Sends email"], "why": "Turns on automatic replies, reschedules your 1:1s and sends the coverage plan, all in one task.", "chat": "Chat can write the out-of-office text and the email. You'd do every step yourself.", "setup": null}, {"n": 9, "cat": "act", "text": "Create a Teams channel '{Customer} Renewal', add the 6 account team members, and post a kickoff message with the timeline.", "tags": ["Creates channel", "Adds members", "Posts to Teams"], "why": "Creates the channel, adds the right people and posts the kickoff message.", "chat": "Chat can write the kickoff message for you to post.", "setup": null}, {"n": 10, "cat": "act", "text": "Create a SharePoint list 'Copilot Adoption Tracker' and fill it with every customer I've emailed about Copilot this quarter.", "tags": ["Creates list", "Fills rows"], "why": "Creates a new SharePoint list and adds a row for every customer it finds in your mail.", "chat": "Chat can show a table in its reply. It can't create or fill a list.", "setup": null}, {"n": 11, "cat": "act", "text": "Review my calendar next week and propose meetings to decline or move. After I approve, make the changes and add two focus blocks.", "tags": ["Calendar changes", "Your approval"], "why": "Proposes the changes, waits for your approval, then declines, moves and adds the events for you.", "chat": "Chat can recommend which meetings to cut. It can't change your calendar.", "setup": null}, {"n": 12, "cat": "act", "text": "Reorganize my 'Customers' OneDrive folder into one subfolder per account.", "tags": ["Creates folders", "Moves files"], "why": "Creates the folders and moves each file into the right one.", "chat": "Chat can suggest a folder structure. You'd move the files.", "setup": null}, {"n": 13, "cat": "act", "text": "Forward the last 3 emails from {person} about the pilot to {new teammate}, with a 3-line catch-up note.", "tags": ["Finds messages", "Forwards"], "why": "Finds the right messages and forwards each one with your note.", "chat": "Chat can summarize the thread. You'd forward each email yourself.", "setup": null}, {"n": 14, "cat": "event", "text": "When a new file lands in the 'RFP Inbox' SharePoint folder, build an Excel compliance matrix from it and notify me in Teams.", "tags": ["File trigger", "Builds Excel", "Posts to Teams"], "why": "Starts on its own when a file arrives, builds the compliance matrix and tells you in Teams.", "chat": "Chat has no 'when a file arrives' trigger and can't post to Teams.", "setup": null}, {"n": 15, "cat": "event", "text": "When a customer sends me a meeting invite, email me a one-page prep brief the morning of the meeting.", "tags": ["Invite trigger", "Sends email"], "why": "Watches for customer invites, builds the brief and emails it to you on the day.", "chat": "Chat has no trigger. You'd have to remember to ask before every meeting.", "setup": null}, {"n": 16, "cat": "event", "text": "When someone @mentions me in the Outage Response channel, log it to my SharePoint tracker list.", "tags": ["Teams trigger", "Writes to list"], "why": "Starts on each @mention and writes a row to your SharePoint list.", "chat": "Chat has no trigger and can't write to SharePoint lists.", "setup": null}, {"n": 17, "cat": "event", "text": "When my manager messages me in Teams with a deadline, add a reminder to my calendar and draft my reply.", "tags": ["Teams trigger", "Calendar booking", "Creates drafts"], "why": "Starts when a specific person messages you, adds a calendar reminder and drafts your reply.", "chat": "Chat has no trigger and can't create calendar events.", "setup": null}, {"n": 18, "cat": "scale", "text": "Check every Teams chat from the last 2 weeks and list each question asked of me that I never answered.", "tags": ["Every message"], "why": "Reads every message in every chat for the period, using code to work through them all, and checks which questions you never answered.", "chat": "Chat reasons over the most relevant search results, so unanswered questions buried in quieter chats get missed.", "setup": null}, {"n": 19, "cat": "files", "text": "Turn this RFP into a compliance matrix (Excel), a response draft (Word) and an executive summary deck (PowerPoint).", "tags": ["3 linked files"], "why": "Builds three linked files from one request and keeps them consistent with each other.", "chat": "Chat builds one file per request. You'd run three prompts and reconcile the results.", "setup": null}, {"n": 20, "cat": "files", "text": "Update our existing shared {Customer} account plan, tracker workbook and QBR deck with this week's meeting outcomes. Keep each file in place and keep its formatting.", "tags": ["Edits existing files", "Keeps sharing"], "why": "Opens three existing shared files and edits them in place, keeping their formatting, location and sharing.", "chat": "You'd open each file and ask Copilot in that app separately.", "setup": null}, {"n": 21, "cat": "browser", "text": "Go to the state utility commission's docket site, find every filing in the {utility} rate case from the last 60 days, and summarize them in Word with links.", "tags": ["Web browser", "Builds Word"], "why": "Uses a web browser to search the docket site, open each filing and collect the links into a Word summary.", "chat": "Chat relies on web search results. It can't use a site's own search forms or click through filings.", "setup": "Browser use must be enabled for Cowork."}, {"n": 22, "cat": "browser", "text": "Download the EIA weekly natural gas storage report, chart 12 weeks, and add the chart to my existing Monday deck.", "tags": ["Web browser", "Charts", "Edits existing deck"], "why": "Gets the report from the site, charts the data and inserts the chart into your existing deck.", "chat": "Chat can describe the latest report. It can't get the data, chart it and update your deck in one step.", "setup": "Browser use must be enabled for Cowork."}, {"n": 23, "cat": "browser", "text": "Log in to our supplier portal and pull the status of our 15 open purchase orders into Excel.", "tags": ["Web browser", "Internal portal", "Builds Excel"], "why": "Works inside an internal web portal you're signed into and turns what it finds into a spreadsheet.", "chat": "Chat can't sign in to or move around internal web apps.", "setup": "Browser use must be enabled for Cowork."}, {"n": 24, "cat": "browser", "text": "Fill out the {conference} registration form with my details and stop before submitting.", "tags": ["Web browser", "Fills forms"], "why": "Fills in a live web form for you and stops so you can review it before submitting.", "chat": "Chat can't type into websites.", "setup": "Browser use must be enabled for Cowork."}, {"n": 25, "cat": "systems", "text": "Find every Texas account with an open case older than 60 days in our Dataverse records, and draft a follow-up to each account owner.", "tags": ["Business records", "Drafts in bulk"], "why": "Queries the records directly with exact filters (state, open case, age), then creates a draft for each account owner.", "chat": "Chat may surface some records through connectors, but it can't run exact filters across them or create drafts in bulk.", "setup": "Needs access to your Dataverse environment."}, {"n": 26, "cat": "systems", "text": "Create a GitHub issue for each bug mentioned in this week's Teams channel, and post the links back to the channel.", "tags": ["GitHub", "Posts to Teams"], "why": "Reads the channel, creates an issue in GitHub for each bug and posts the links back to Teams.", "chat": "Chat can list the bugs. It can't create GitHub issues or post to the channel.", "setup": "Needs a GitHub connection."}, {"n": 27, "cat": "systems", "text": "Build, test and publish a Copilot Studio agent that answers field techs' questions from our safety-manual site.", "tags": ["Copilot Studio", "Tests", "Publishes"], "why": "Builds the agent in Copilot Studio, runs test questions against it and publishes it, all in one task.", "chat": "Agent Builder in Chat can make a simple agent, but it can't build, test and publish a Copilot Studio agent for you.", "setup": "Needs Copilot Studio access."}, {"n": 28, "cat": "systems", "text": "Every hour during the storm, pull open P1 incidents from ServiceNow and post a summary to the Ops channel.", "tags": ["ServiceNow", "Schedule", "Posts to Teams"], "why": "Pulls live incidents through the ServiceNow connection every hour and posts the summary to the channel.", "chat": "A scheduled Chat prompt can't pull live incidents through the connection or post to a channel.", "setup": "Needs a ServiceNow connection."}, {"n": 29, "cat": "systems", "text": "Use S&P Global Energy data to pull Henry Hub price trends into Excel and update the market slide in my deck.", "tags": ["Data plugin", "Builds Excel", "Edits existing deck"], "why": "Uses a business data plugin to get market data, builds the workbook and updates your existing slide.", "chat": "Chat doesn't have Cowork's plugins and can't update your existing deck.", "setup": "Needs the S&P Global Energy plugin."}, {"n": 30, "cat": "memory", "text": "Every Monday, compare my pipeline tracker with last week's saved snapshot, update the tracker, and email me only what changed.", "tags": ["Saved snapshot", "Edits tracker", "Sends email"], "why": "Saves a snapshot each week to compare against, updates the tracker and emails you only the changes.", "chat": "Each scheduled Chat run starts fresh with no saved snapshot, and it can't edit the tracker or send email.", "setup": null}, {"n": 31, "cat": "large", "text": "Read this entire 2,000-page {utility} rate case filing. Build a section-by-section summary in Word, list every exhibit with its page number, and flag every mention of AMI cost recovery.", "tags": ["Whole file", "Long Word output"], "why": "Reads the whole file one section at a time, so the middle and end aren't skipped, and writes the results to a long Word document.", "chat": "With long files Chat may focus on the beginning and miss the middle. Microsoft suggests splitting the file by hand.", "setup": "Test your file first and allow several minutes."}]}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var catName = {}; D.cats.forEach(function(c){ catName[c.id] = c; });
+  var state = { cat: 'all', q: '' };
+  var grid = document.getElementById('grid');
+  var chips = document.getElementById('chips');
+  var blurb = document.getElementById('blurb');
+  var count = document.getElementById('count');
+  var q = document.getElementById('q');
+  var toast = document.getElementById('toast');
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  function promptNode(text){
+    var p = el('p','prompt');
+    var re = /\{[^}]+\}/g, last = 0, m;
+    while((m = re.exec(text))){
+      if(m.index > last) p.appendChild(document.createTextNode(text.slice(last, m.index)));
+      p.appendChild(el('span','ph', m[0]));
+      last = m.index + m[0].length;
+    }
+    if(last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
+    return p;
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch(e){ reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function card(p){
+    var c = el('article','card');
+    var top = el('div','card-top');
+    top.appendChild(el('div','num', String(p.n)));
+    top.appendChild(el('span','cat', catName[p.cat].name));
+    if(p.cat === 'top') top.appendChild(el('span','star','★ Start here'));
+    c.appendChild(top);
+    c.appendChild(promptNode(p.text));
+    var tags = el('div','tags');
+    p.tags.forEach(function(t){ tags.appendChild(el('span','tag',t)); });
+    c.appendChild(tags);
+    var why = el('div','why'); why.appendChild(el('b',null,'Why Cowork is required')); why.appendChild(document.createTextNode(p.why)); c.appendChild(why);
+    var chat = el('div','chat'); chat.appendChild(el('b',null,'What Chat does instead')); chat.appendChild(document.createTextNode(p.chat)); c.appendChild(chat);
+    if(p.setup){ c.appendChild(el('div','setup','Setup: ' + p.setup)); }
+    var a = el('div','actions');
+    var btn = el('button','copy'); btn.type = 'button';
+    btn.innerHTML = ICON_COPY + '<span>Copy prompt</span>';
+    btn.setAttribute('aria-label','Copy prompt ' + p.n + ' to clipboard');
+    btn.addEventListener('click', function(){
+      copyText(p.text).then(function(){
+        btn.classList.add('done'); btn.innerHTML = ICON_OK + '<span>Copied</span>';
+        showToast('Prompt ' + p.n + ' copied. Paste it into Cowork.');
+        setTimeout(function(){ btn.classList.remove('done'); btn.innerHTML = ICON_COPY + '<span>Copy prompt</span>'; }, 2000);
+      }, function(){ showToast('Copy failed. Select the text and copy it manually.'); });
+    });
+    a.appendChild(btn); c.appendChild(a);
+    return c;
+  }
+
+  function matches(p){
+    if(state.cat !== 'all' && p.cat !== state.cat) return false;
+    if(!state.q) return true;
+    var hay = (p.text + ' ' + p.why + ' ' + p.chat + ' ' + p.tags.join(' ') + ' ' + catName[p.cat].name + ' ' + (p.setup||'')).toLowerCase();
+    return state.q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    var shown = D.prompts.filter(matches);
+    shown.forEach(function(p){ grid.appendChild(card(p)); });
+    if(!shown.length){ grid.appendChild(el('div','empty','No prompts match. Try another word or category.')); }
+    count.textContent = 'Showing ' + shown.length + ' of ' + D.prompts.length;
+    blurb.textContent = state.cat === 'all' ? 'All categories. Pick one to narrow the list.' : catName[state.cat].blurb;
+    Array.prototype.forEach.call(chips.children, function(b){ b.setAttribute('aria-pressed', b.dataset.cat === state.cat ? 'true' : 'false'); });
+  }
+
+  function chip(id, name, n){
+    var b = el('button','chip'); b.type='button'; b.dataset.cat = id;
+    b.appendChild(document.createTextNode(name));
+    b.appendChild(el('span','n', String(n)));
+    b.addEventListener('click', function(){ state.cat = id; render(); });
+    chips.appendChild(b);
+  }
+  chip('all','All', D.prompts.length);
+  D.cats.forEach(function(c){ chip(c.id, c.name, D.prompts.filter(function(p){ return p.cat === c.id; }).length); });
+
+  q.addEventListener('input', function(){ state.q = q.value.trim().toLowerCase(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
